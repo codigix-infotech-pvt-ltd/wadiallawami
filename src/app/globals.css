@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+:root {
+  --color-forest-950: #0f2118;
+  --color-forest-900: #163326;
+  --color-forest-800: #1c4231;
+  --color-forest-700: #235339;
+  --color-forest-600: #2d6b47;
+  --color-forest-500: #3c8259;
+  --color-navy-900: #14212f;
+  --color-navy-800: #1b2c3e;
+  --color-cream-100: #faf8f2;
+  --color-cream-200: #f4f0e4;
+  --color-cream-300: #ece5d3;
+  --color-sand-400: #ddd1b0;
+  --color-clay-500: #a9754a;
+  --color-ink-900: #17190f;
+}
+
+@theme inline {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-forest-950: var(--color-forest-950);
+  --color-forest-900: var(--color-forest-900);
+  --color-forest-800: var(--color-forest-800);
+  --color-forest-700: var(--color-forest-700);
+  --color-forest-600: var(--color-forest-600);
+  --color-forest-500: var(--color-forest-500);
+  --color-navy-900: var(--color-navy-900);
+  --color-navy-800: var(--color-navy-800);
+  --color-cream-100: var(--color-cream-100);
+  --color-cream-200: var(--color-cream-200);
+  --color-cream-300: var(--color-cream-300);
+  --color-sand-400: var(--color-sand-400);
+  --color-clay-500: var(--color-clay-500);
+  --color-ink-900: var(--color-ink-900);
+}
+
+body {
+  background: var(--color-cream-100);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.script-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-optical-sizing: auto;
+}
+
+@layer utilities {
+  .container-page {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Smooth scroll reveal animations */
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: opacity, transform;
+  }
+
+  .reveal-on-scroll.revealed {
+    animation: smoothFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes smoothFadeUp {
+    0% {
+      opacity: 0.2;
+      transform: translateY(16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  /* Infinite continuous marquee slider */
+  @keyframes marqueeContinuous {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee-continuous {
+    display: flex;
+    width: max-content;
+    animation: marqueeContinuous 38s linear infinite;
+  }
+
+  .animate-marquee-continuous:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes marqueeContinuousReverse {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  .animate-marquee-reverse {
+    display: flex;
+    width: max-content;
+    animation: marqueeContinuousReverse 38s linear infinite;
+  }
+
+  @keyframes progressFill {
+    0% {
+      width: 0%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+  .animate-progress-fill {
+    animation: progressFill 6s linear forwards;
+  }
+
+  /* Welcome Loader Animations */
+  @keyframes loaderShimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(200%);
+    }
+  }
+
+  .animate-loader-shimmer {
+    animation: loaderShimmer 1.8s infinite ease-in-out;
+  }
+
+  @keyframes loaderSpinSlow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: loaderSpinSlow 18s linear infinite;
+  }
+
+  @keyframes loaderSpinReverseSlow {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  .animate-spin-reverse-slow {
+    animation: loaderSpinReverseSlow 24s linear infinite;
+  }
+
+  @keyframes loaderFloat {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .animate-float-slow {
+    animation: loaderFloat 4s ease-in-out infinite;
+  }
+
+  /* Ripple Waves */
+  @keyframes loaderRipple {
+    0% {
+      transform: scale(0.85);
+      opacity: 0.85;
+    }
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+
+  .animate-loader-ripple {
+    animation: loaderRipple 2.2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+  }
+
+  .animate-loader-ripple-delayed {
+    animation: loaderRipple 2.2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+    animation-delay: 1.1s;
+  }
+
+  /* Orbital Rotating Satellite */
+  @keyframes orbitalSpin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-orbital-spin {
+    animation: orbitalSpin 3.5s linear infinite;
+  }
+
+  /* Breathing Logo Glow */
+  @keyframes pulseLogo {
+    0%, 100% {
+      transform: scale(1);
+      filter: drop-shadow(0 0 15px rgba(52, 211, 153, 0.35));
+    }
+    50% {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 28px rgba(52, 211, 153, 0.65)) drop-shadow(0 0 35px rgba(245, 158, 11, 0.3));
+    }
+  }
+
+  .animate-pulse-logo {
+    animation: pulseLogo 2.5s ease-in-out infinite;
+  }
+
+  /* Expanding Glowing Line */
+  @keyframes glowLine {
+    0%, 100% {
+      width: 44px;
+      opacity: 0.5;
+    }
+    50% {
+      width: 130px;
+      opacity: 1;
+    }
+  }
+
+  .animate-glow-line {
+    animation: glowLine 2.2s ease-in-out infinite;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
