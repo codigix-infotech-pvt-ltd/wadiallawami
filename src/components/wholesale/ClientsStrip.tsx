@@ -58,9 +58,9 @@ const clientsData: Record<Sector, SectorData> = {
         title: "Contracting, Landscaping & Business Groups",
         clients: [
           { name: "Al Tasnim Group", tag: "Contracting group", logo: "/images/clients/al-tasnim.png" },
-          { name: "Al Naba Group", tag: "Business group" },
-          { name: "Al Khalil Group", tag: "Business group", logo: "/images/clients/al-khalil.png" },
-          { name: "Kalhat Group", tag: "Business group" },
+          { name: "Al Naba Group", tag: "Business group", logo: "/images/clients/ambition-unlimited.webp" },
+          { name: "Al Khalili Group", tag: "Business group", logo: "/images/clients/al-khalili-group.webp" },
+          { name: "Kalhat Group", tag: "Business group", logo: "/images/clients/kalhat.webp" },
           { name: "Other landscaping contractors", tag: "Landscaping" },
         ],
       },
@@ -102,7 +102,7 @@ function ClientCard({ client }: { client: Client }) {
           src={client.logo}
           alt={`${client.name} logo`}
           loading="lazy"
-          className="h-14 w-14 object-contain"
+          className="h-14 w-28 object-contain"
         />
       ) : (
         <div className="grid h-14 w-14 place-items-center rounded-full bg-forest-800 text-sm font-bold tracking-wide text-white">

@@ -122,14 +122,14 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isSolid
-          ? "bg-[#faf8f2]/95 backdrop-blur-md border-b border-forest-900/10 shadow-sm py-0"
-          : "bg-transparent border-b border-transparent py-1.5"
+        ? "bg-[#faf8f2]/95 backdrop-blur-md border-b border-forest-900/10 shadow-sm py-0"
+        : "bg-transparent border-b border-transparent py-1.5"
         }`}
     >
       <div className="container-page flex h-16 items-center justify-between gap-4 md:h-20">
         {/* Brand Logo & Name */}
         <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className={`relative h-10 w-10 shrink-0 overflow-hidden rounded-full transition-transform duration-200 group-hover:scale-105 shadow-sm md:h-12 md:w-12 ${isSolid ? "ring-2 ring-forest-700/20" : "ring-2 ring-white/30"
+          <div className={`relative h-10 w-10 shrink-0 overflow-hidden rounded-full transition-transform duration-200 group-hover:scale-105 shadow-sm md:h-12 md:w-12 ${isSolid ? " ring-forest-700/20" : "ring-2 ring-white/30"
             }`}>
             <Image
               src="/logo.webp"
@@ -174,12 +174,12 @@ export default function Header() {
                     type="button"
                     onClick={() => setProductsOpen((prev) => !prev)}
                     className={`group inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-all duration-200 ${isSolid
-                        ? isProductActive || productsOpen
-                          ? "bg-forest-900/10 text-forest-950 font-semibold"
-                          : "text-forest-900/80 hover:bg-forest-900/5 hover:text-forest-950"
-                        : isProductActive || productsOpen
-                          ? "bg-white/20 text-white font-semibold backdrop-blur-md border border-white/20"
-                          : "text-cream-100/90 hover:bg-white/10 hover:text-white"
+                      ? isProductActive || productsOpen
+                        ? "bg-forest-900/10 text-forest-950 font-semibold"
+                        : "text-forest-900/80 hover:bg-forest-900/5 hover:text-forest-950"
+                      : isProductActive || productsOpen
+                        ? "bg-white/20 text-white font-semibold backdrop-blur-md border border-white/20"
+                        : "text-cream-100/90 hover:bg-white/10 hover:text-white"
                       }`}
                     aria-expanded={productsOpen}
                     aria-haspopup="true"
@@ -216,14 +216,14 @@ export default function Header() {
                                 href={item.href}
                                 onClick={() => setProductsOpen(false)}
                                 className={`group flex items-start gap-3 rounded-xl p-2.5 transition-all duration-150 ${isCurrent
-                                    ? "bg-forest-900 text-white shadow-md"
-                                    : "text-forest-950 hover:bg-forest-900/5"
+                                  ? "bg-forest-900 text-white shadow-md"
+                                  : "text-forest-950 hover:bg-forest-900/5"
                                   }`}
                               >
                                 <span
                                   className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-colors ${isCurrent
-                                      ? "bg-white/20 text-white"
-                                      : "bg-forest-900/10 text-forest-800 group-hover:bg-forest-800 group-hover:text-white"
+                                    ? "bg-white/20 text-white"
+                                    : "bg-forest-900/10 text-forest-800 group-hover:bg-forest-800 group-hover:text-white"
                                     }`}
                                 >
                                   <Icon className="h-4 w-4" />
@@ -238,8 +238,8 @@ export default function Header() {
                                     </span>
                                     <span
                                       className={`text-[10.5px] font-medium px-2 py-0.5 rounded-full ${isCurrent
-                                          ? "bg-white/25 text-white"
-                                          : "bg-forest-900/10 text-forest-800 font-medium"
+                                        ? "bg-white/25 text-white"
+                                        : "bg-forest-900/10 text-forest-800 font-medium"
                                         }`}
                                     >
                                       {item.tag}
@@ -284,12 +284,12 @@ export default function Header() {
                 key={link.label}
                 href={link.href}
                 className={`whitespace-nowrap rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-all duration-200 ${isSolid
-                    ? active
-                      ? "bg-forest-900/10 text-forest-950 font-semibold"
-                      : "text-forest-900/80 hover:bg-forest-900/5 hover:text-forest-950"
-                    : active
-                      ? "bg-white/20 text-white font-semibold backdrop-blur-md border border-white/20"
-                      : "text-cream-100/90 hover:bg-white/10 hover:text-white"
+                  ? active
+                    ? "bg-forest-900/10 text-forest-950 font-semibold"
+                    : "text-forest-900/80 hover:bg-forest-900/5 hover:text-forest-950"
+                  : active
+                    ? "bg-white/20 text-white font-semibold backdrop-blur-md border border-white/20"
+                    : "text-cream-100/90 hover:bg-white/10 hover:text-white"
                   }`}
               >
                 {link.label}
@@ -306,8 +306,8 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all duration-200 ${isSolid
-                ? "bg-forest-700 text-white shadow-sm hover:bg-forest-800"
-                : "bg-emerald-500 text-forest-950 font-bold shadow-lg shadow-emerald-950/30 hover:bg-emerald-400 hover:scale-[1.02] active:scale-95"
+              ? "bg-forest-700 text-white shadow-sm hover:bg-forest-800"
+              : "bg-emerald-500 text-forest-950 font-bold shadow-lg shadow-emerald-950/30 hover:bg-emerald-400 hover:scale-[1.02] active:scale-95"
               }`}
           >
             <MessageCircle className="h-4 w-4" />
@@ -320,8 +320,8 @@ export default function Header() {
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
           className={`grid h-10 w-10 place-items-center rounded-full transition-colors xl:hidden ${isSolid
-              ? "text-forest-900 hover:bg-forest-900/5"
-              : "text-white hover:bg-white/10"
+            ? "text-forest-900 hover:bg-forest-900/5"
+            : "text-white hover:bg-white/10"
             }`}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -340,8 +340,8 @@ export default function Header() {
                       type="button"
                       onClick={() => setMobileProductsOpen((v) => !v)}
                       className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-[15px] font-semibold transition-colors ${isProductActive
-                          ? "bg-forest-900 text-white"
-                          : "text-forest-950 bg-forest-900/5"
+                        ? "bg-forest-900 text-white"
+                        : "text-forest-950 bg-forest-900/5"
                         }`}
                     >
                       <span>{link.label}</span>
@@ -362,8 +362,8 @@ export default function Header() {
                               href={item.href}
                               onClick={() => setOpen(false)}
                               className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-[14px] transition-colors ${isCurrent
-                                  ? "bg-forest-800 text-white font-medium"
-                                  : "text-forest-900 hover:bg-forest-900/5"
+                                ? "bg-forest-800 text-white font-medium"
+                                : "text-forest-900 hover:bg-forest-900/5"
                                 }`}
                             >
                               <div className="flex items-center gap-2.5">
@@ -388,8 +388,8 @@ export default function Header() {
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className={`rounded-xl px-3.5 py-3 text-[15px] font-medium transition-colors ${isActive(link.href)
-                      ? "bg-forest-900/10 text-forest-950 font-semibold"
-                      : "text-forest-900 hover:bg-forest-900/5"
+                    ? "bg-forest-900/10 text-forest-950 font-semibold"
+                    : "text-forest-900 hover:bg-forest-900/5"
                     }`}
                 >
                   {link.label}
