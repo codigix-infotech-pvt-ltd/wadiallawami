@@ -174,7 +174,7 @@ export default function StoryBanner() {
                 </div>
 
                 <span className="rounded-full bg-emerald-950/90 px-2.5 py-0.5 text-[10.5px] font-bold text-emerald-300 border border-emerald-400/30">
-                  1987 — 2025
+                  1987 — Present
                 </span>
               </div>
 

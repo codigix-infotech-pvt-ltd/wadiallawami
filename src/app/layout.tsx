@@ -4,6 +4,7 @@ import "@/lib/ensureAssets";
 import ScrollReveal from "@/components/ScrollReveal";
 import JsonLd from "@/components/JsonLd";
 import WelcomeLoader from "@/components/WelcomeLoader";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 export const viewport: Viewport = {
   themeColor: "#173426",
@@ -109,6 +110,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <GoogleAnalytics />
         <WelcomeLoader />
         <ScrollReveal />
         {children}

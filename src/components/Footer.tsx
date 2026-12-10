@@ -335,7 +335,15 @@ export default function Footer({
           <div className="flex flex-wrap items-center gap-4">
             <p>© {new Date().getFullYear()} Wadi Al Lawami International LLC.</p>
             <span className="hidden sm:inline text-white/20">|</span>
-            <span className="text-emerald-400/80 font-medium">38+ Years Heritage in Oman (1987 – 2025)</span>
+            <Link href="/terms-and-conditions" className="font-medium transition-colors hover:text-cream-100">
+              Terms &amp; Conditions
+            </Link>
+            <span className="hidden sm:inline text-white/20">|</span>
+            <Link href="/privacy-policy" className="font-medium transition-colors hover:text-cream-100">
+              Privacy Policy
+            </Link>
+            <span className="hidden sm:inline text-white/20">|</span>
+            <span className="text-emerald-400/80 font-medium">38+ Years Heritage in Oman (1987 – Present)</span>
           </div>
 
           <div className="flex items-center gap-6">
@@ -353,7 +361,7 @@ export default function Footer({
               rel="noopener noreferrer"
               className="font-semibold text-emerald-400/80 transition-colors hover:text-emerald-300"
             >
-              codigixinfotech.com
+              codigix Infotech Pvt. Ltd.
             </a>
           </p>
         </div>

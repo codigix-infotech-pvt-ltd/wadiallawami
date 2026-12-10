@@ -40,6 +40,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  const legalRoutes = [
+    {
+      url: `${baseUrl}/terms-and-conditions`,
+      lastModified: currentDate,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/privacy-policy`,
+      lastModified: currentDate,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    },
+  ];
+
   const categoryRoutes = productCategories.map((cat) => ({
     url: `${baseUrl}/products/${cat.slug}`,
     lastModified: currentDate,
@@ -47,5 +62,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...coreRoutes, ...categoryRoutes];
+  return [...coreRoutes, ...categoryRoutes, ...legalRoutes];
 }

@@ -12,18 +12,24 @@ import SeasonalAndAnnualGrid from "@/components/wholesale/SeasonalAndAnnualGrid"
 import ProjectQuoteCTA from "@/components/wholesale/ProjectQuoteCTA";
 import ClientsStrip from "@/components/wholesale/ClientsStrip";
 
+const title = "Wholesale Plant & Landscape Supplies in Oman | Wadi Al Lawami";
+const description =
+  "Source wholesale plants, palms, growing media, irrigation and landscaping supplies in Oman for contractors, resorts and commercial development projects.";
+const pageUrl = "https://www.wadiallawami.om/wholesale/";
+
 export const metadata: Metadata = {
-  title: "Commercial Wholesale Plant Supply & Project BOQ Solutions in Oman",
-  description:
-    "Reliable plant, soil blend, and irrigation hardware supply for commercial contractors, hospitality developers, and municipal greening across the Sultanate of Oman. Dedicated fleet logistics and custom container media.",
-  alternates: {
-    canonical: "https://www.wadiallawami.om/wholesale",
-  },
+  title: { absolute: title },
+  description,
+  keywords:
+    "Wholesale Plants Oman, Wholesale Plant Nursery Oman, Wholesale Garden Supplies Oman, Landscaping Supplies Oman, Wholesale Palm Trees Oman, Growing Media Wholesale Oman, Irrigation Supplies Oman, Landscape Materials Oman, Commercial Landscaping Supplies Oman, Wholesale Nursery Oman",
+  robots: { index: true, follow: true },
+  alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Commercial Wholesale Plant Supply & Project BOQ Solutions in Oman | Wadi Al Lawami",
-    description:
-      "Reliable plant supply, custom soil blending, and container logistics for commercial contractors and master developers across Oman.",
-    url: "https://www.wadiallawami.om/wholesale",
+    type: "website",
+    title,
+    description,
+    url: pageUrl,
+    siteName: "Wadi Al Lawami",
     images: [
       {
         url: "/images/project_luxury_resort.webp",
@@ -33,12 +39,42 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/images/project_luxury_resort.webp"],
+  },
 };
 
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      isPartOf: { "@id": "https://www.wadiallawami.om/#website" },
+      about: { "@type": "Thing", name: "Wholesale Plants and Landscaping Supplies" },
+      inLanguage: "en",
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.wadiallawami.om/" },
+        { "@type": "ListItem", position: 2, name: "Wholesale", item: pageUrl },
+      ],
+    },
+  ],
+};
 
 export default function WholesalePage() {
   return (
     <main className="overflow-x-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Header />
       <WholesaleHero />
       <PartnerIntro />

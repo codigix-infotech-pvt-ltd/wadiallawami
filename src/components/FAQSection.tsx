@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 
-const faqs = [
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+const nurseryFaqs: Faq[] = [
   {
     q: "Do you sell plants year-round?",
     a: "Yes. Our range shifts with the seasons, so what's available in summer differs from winter. Enquire with our team for what's currently in stock.",
@@ -20,17 +25,40 @@ const faqs = [
   },
 ];
 
-export default function FAQSection() {
+export default function FAQSection({
+  faqs = nurseryFaqs,
+  eyebrow = "FAQs",
+  heading = "Common Questions About Our Nursery",
+  withSchema = false,
+}: {
+  faqs?: Faq[];
+  eyebrow?: string;
+  heading?: string;
+  /** Emit FAQPage JSON-LD. Only for FAQs that are fully visible on the page. */
+  withSchema?: boolean;
+} = {}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
   return (
     <section className="bg-cream-300/50 py-20 md:py-24">
+      {withSchema && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      )}
       <div className="container-page">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-forest-600">
-              FAQs
+              {eyebrow}
             </p>
             <h2 className="mt-3 font-display text-3xl font-medium text-forest-950 md:text-[36px]">
-              Common Questions About Our Nursery
+              {heading}
             </h2>
           </div>
           <div className="flex items-center gap-3">

@@ -12,18 +12,24 @@ import PopularPlants from "@/components/PopularPlants";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 
+const title = "Plant Nursery in Oman | Wadi Al Lawami Nursery";
+const description =
+  "Explore indoor, outdoor, flowering plants, palms and fruit trees at Wadi Al Lawami's plant nursery in Oman. Locally acclimatised plants for homes and projects.";
+const pageUrl = "https://www.wadiallawami.om/nursery/";
+
 export const metadata: Metadata = {
-  title: "Acclimatized Plants & Botanical Nursery Stock in Oman",
-  description:
-    "Eight plant categories, all cultivated or hardened on-site for Oman's summer climate. Mature specimen date palms, desert-hardy shrubs, indoor exotics, flowering bougainvillea, and fruit trees in Seeb & Muscat.",
-  alternates: {
-    canonical: "https://www.wadiallawami.om/nursery",
-  },
+  title: { absolute: title },
+  description,
+  keywords:
+    "Plant Nursery in Oman, Nursery in Oman, Plants in Oman, Indoor Plants Oman, Outdoor Plants Oman, Flowering Plants Oman, Palm Trees Oman, Fruit Trees Oman, Garden Plants Oman, Ornamental Plants Oman",
+  robots: { index: true, follow: true },
+  alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Acclimatized Plants & Botanical Nursery Stock in Oman | Wadi Al Lawami",
-    description:
-      "Explore 8 categories of climate-acclimatized plants grown in Oman. Specimen palms, desert-hardy shrubs, and lush exotics at our Seeb nursery facilities.",
-    url: "https://www.wadiallawami.om/nursery",
+    type: "website",
+    title,
+    description,
+    url: pageUrl,
+    siteName: "Wadi Al Lawami",
     images: [
       {
         url: "/images/about_heritage_nursery.webp",
@@ -33,8 +39,38 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description:
+      "Explore indoor, outdoor, flowering plants, palms and fruit trees at Wadi Al Lawami's plant nursery in Oman.",
+    images: ["/images/about_heritage_nursery.webp"],
+  },
 };
 
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      isPartOf: { "@id": "https://www.wadiallawami.om/#website" },
+      about: { "@type": "Thing", name: "Plant Nursery and Garden Plants" },
+      inLanguage: "en",
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.wadiallawami.om/" },
+        { "@type": "ListItem", position: 2, name: "Nursery", item: pageUrl },
+      ],
+    },
+  ],
+};
 
 const nurseryCategoryColumn = {
   title: "Nursery Categories",
@@ -53,6 +89,7 @@ const nurseryCategoryColumn = {
 export default function NurseryPage() {
   return (
     <main className="overflow-x-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Header />
       <NurseryHero />
       <TrustStrip />

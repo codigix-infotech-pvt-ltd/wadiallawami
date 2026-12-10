@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { productSeo, productSeoSchema } from "@/lib/productSeo";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -33,6 +34,32 @@ export async function generateMetadata({
   };
 
   const image = categoryImages[slug] || "/images/hero_oman_garden.webp";
+
+  const seo = productSeo[slug];
+  if (seo) {
+    const url = `https://www.wadiallawami.om/products/${slug}/`;
+    return {
+      title: { absolute: seo.title },
+      description: seo.description,
+      keywords: seo.keywords,
+      robots: { index: true, follow: true },
+      alternates: { canonical: url },
+      openGraph: {
+        type: "website",
+        title: seo.title,
+        description: seo.description,
+        url,
+        siteName: "Wadi Al Lawami",
+        images: [{ url: image, width: 1200, height: 630, alt: `${category.title} - Wadi Al Lawami Oman` }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: seo.title,
+        description: seo.twitterDescription ?? seo.description,
+        images: [image],
+      },
+    };
+  }
 
   return {
     title: `${category.title} - Garden Supplies in Oman`,
@@ -76,6 +103,14 @@ export default async function ProductCategoryPage({
 
   return (
     <main className="overflow-x-hidden">
+      {productSeo[category.slug] && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(productSeoSchema(category.slug, productSeo[category.slug])),
+          }}
+        />
+      )}
       <Header />
       <ProductsHero category={category} />
       <ProductsSubNav activeSlug={category.slug} />
