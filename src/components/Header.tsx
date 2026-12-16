@@ -314,7 +314,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all duration-200 ${isSolid
               ? "bg-forest-700 text-white shadow-sm hover:bg-forest-800"
-              : "bg-emerald-500 text-forest-950 font-bold shadow-lg shadow-emerald-950/30 hover:bg-emerald-400 hover:scale-[1.02] active:scale-95"
+              : "bg-red-600 text-forest-950 font-bold shadow-lg shadow-emerald-950/30 hover:bg-emerald-400 hover:scale-[1.02] active:scale-95"
               }`}
           >
             <MessageCircle className="h-4 w-4" />
