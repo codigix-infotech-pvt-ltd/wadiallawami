@@ -25,6 +25,21 @@ if (!is_array($data)) {
 if (($data['event'] ?? '') === 'ping') {
     bv_json(200, ['ok' => true]);
 }
+if (($data['event'] ?? '') === 'article.delete') {
+    // Remove a post that bevisibe sent. A post this website does not have counts as already gone.
+    $gone = bv_slug((string) (($data['article']['slug'] ?? '')));
+    if ($gone === '' || is_dir(dirname(__DIR__) . '/blog/' . $gone)) {
+        bv_json(409, ['error' => 'Only posts sent by bevisibe can be deleted here.']);   // never a page made by hand
+    }
+    $file = bv_dir() . '/' . $gone . '.json';
+    if (!is_file($file)) {
+        bv_json(200, ['ok' => true, 'deleted' => false]);
+    }
+    if (!@unlink($file)) {
+        bv_json(500, ['error' => 'could not delete the post (is api/bevisibe-posts writable?)']);
+    }
+    bv_json(200, ['ok' => true, 'deleted' => true]);
+}
 if (($data['event'] ?? '') !== 'article.publish') {
     bv_json(200, ['ok' => true, 'ignored' => true]);
 }

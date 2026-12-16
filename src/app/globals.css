@@ -280,19 +280,32 @@ html {
 }
 
 
-/* Article HTML sent by bevisibe (blog/post-template). Tailwind's reset strips default element styles. */
-.bevisibe-post { color: color-mix(in srgb, var(--color-forest-900) 85%, transparent); font-size: 16px; line-height: 1.75; }
-.bevisibe-post h1 { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.2; font-weight: 500; color: var(--color-forest-950); margin: 0 0 1.25rem; }
-.bevisibe-post h2 { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.3; font-weight: 500; color: var(--color-forest-950); margin: 2.25rem 0 0.75rem; }
-.bevisibe-post h3 { font-size: 1.2rem; font-weight: 600; color: var(--color-forest-950); margin: 1.75rem 0 0.5rem; }
-.bevisibe-post p { margin: 0 0 1.1rem; }
-.bevisibe-post ul, .bevisibe-post ol { margin: 0 0 1.25rem 1.4rem; }
+/* Article HTML sent by bevisibe (blog/post-template). Tailwind's reset strips default element styles; headings and
+   paragraph spacing come from the classes public/api/blog-post.php puts on each section, like the built-in posts. */
+.bevisibe-post h3 { font-size: 1.15rem; font-weight: 600; color: var(--color-forest-950); margin-top: 1.5rem; }
+.bevisibe-post h4 { font-weight: 600; color: var(--color-forest-950); margin-top: 1rem; }
+.bevisibe-post ul, .bevisibe-post ol { margin-left: 1.25rem; }
 .bevisibe-post ul { list-style: disc; }
 .bevisibe-post ol { list-style: decimal; }
-.bevisibe-post li { margin-bottom: 0.4rem; }
+.bevisibe-post li { margin-top: 0.5rem; padding-left: 0.25rem; }
+.bevisibe-post li::marker { color: #059669; }
 .bevisibe-post a { color: #047857; text-decoration: underline; text-underline-offset: 3px; }
-.bevisibe-post img { max-width: 100%; height: auto; border-radius: 1rem; margin: 1.5rem 0; }
-.bevisibe-post blockquote { border-left: 3px solid #047857; padding-left: 1rem; margin: 1.5rem 0; font-style: italic; }
-.bevisibe-post table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+.bevisibe-post img { max-width: 100%; height: auto; border-radius: 1rem; margin: 1.25rem 0; }
+.bevisibe-post blockquote { border-left: 3px solid #047857; padding-left: 1rem; font-style: italic; }
+.bevisibe-post table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .bevisibe-post th, .bevisibe-post td { border: 1px solid rgb(0 0 0 / 0.12); padding: 0.5rem 0.75rem; text-align: left; }
-.bevisibe-post mark, .bevisibe-post strong { font-weight: 600; }
+.bevisibe-post strong { font-weight: 600; color: var(--color-forest-950); }
+
+/* FAQ accordion and closing contact card inside articles sent by bevisibe (built by public/api/blog-post.php) */
+.bv-faq { display: grid; gap: 0.75rem; }
+.bv-faq-item { border-radius: 0.75rem; background: #fff; padding: 1rem 1.25rem; box-shadow: 0 0 0 1px rgb(23 52 38 / 0.08); }
+.bv-faq-item[open] { box-shadow: 0 0 0 1px rgb(23 52 38 / 0.08), 0 1px 3px rgb(0 0 0 / 0.08); }
+.bv-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; list-style: none; font-size: 0.95rem; font-weight: 600; color: var(--color-forest-950); }
+.bv-faq-item summary::-webkit-details-marker { display: none; }
+.bv-faq-plus { font-size: 1.4rem; line-height: 1; color: #047857; transition: transform 0.2s; }
+.bv-faq-item[open] .bv-faq-plus { transform: rotate(45deg); }
+.bv-faq-answer { margin-top: 0.75rem; font-size: 0.92rem; line-height: 1.7; color: rgb(23 52 38 / 0.75); }
+.bv-faq-answer p { margin: 0; }
+.bevisibe-post .bv-contact-card { border-radius: 1rem; background: #ecfdf5; padding: 1.5rem; box-shadow: 0 0 0 1px rgb(4 120 87 / 0.15); }
+.bevisibe-post .bv-contact-card h2 { margin-top: 0; }
+.bevisibe-post .bv-contact-card ul { list-style: none; margin-left: 0; }
