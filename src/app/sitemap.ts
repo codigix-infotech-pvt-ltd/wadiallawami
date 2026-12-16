@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { productCategories } from "@/lib/productCategories";
+import { blogPosts } from "@/lib/blogPosts";
 
 export const dynamic = "force-static";
 
@@ -62,5 +63,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...coreRoutes, ...categoryRoutes, ...legalRoutes];
+  const blogRoutes = [
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: currentDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    ...blogPosts.map((p) => ({
+      url: `${baseUrl}/blog/${p.slug}`,
+      lastModified: new Date(p.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ];
+
+  return [...coreRoutes, ...categoryRoutes, ...blogRoutes, ...legalRoutes];
 }

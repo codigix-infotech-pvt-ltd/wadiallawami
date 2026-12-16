@@ -261,7 +261,7 @@ export default function WelcomeLoader() {
           <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full overflow-hidden bg-forest-950 p-1 shadow-2xl ring-2 ring-emerald-400/50 border border-white/20 animate-pulse-logo animate-float-slow">
             <div className="relative h-full w-full rounded-full overflow-hidden bg-forest-900">
               <Image
-                src="/logo.webp"
+                src="/wal-logo.webp"
                 alt="Wadi Al Lawami International LLC Emblem"
                 fill
                 sizes="96px"

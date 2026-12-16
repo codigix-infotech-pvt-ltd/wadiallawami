@@ -8,7 +8,7 @@ export default function JsonLd() {
         "name": "Wadi Al Lawami International LLC",
         "legalName": "Wadi Al Lawami International LLC",
         "url": "https://www.wadiallawami.om",
-        "logo": "https://www.wadiallawami.om/images/hero_oman_garden.webp",
+        "logo": "https://www.wadiallawami.om/wal-logo.webp",
         "image": "https://www.wadiallawami.om/images/about_heritage_nursery.webp",
         "description":
           "Premier botanical nursery, mature specimen palm supplier, soil manufacturer, and commercial horticultural provider in the Sultanate of Oman since 1987.",

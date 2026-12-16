@@ -99,7 +99,7 @@ export default function Footer({
             <Link href="/" className="flex items-center gap-3.5 group inline-block">
               <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-emerald-400/40 transition-transform duration-300 group-hover:scale-105 shadow-md">
                 <Image
-                  src="/logo.webp"
+                  src="/wal-logo.webp"
                   alt="Wadi Al Lawami logo"
                   fill
                   sizes="48px"

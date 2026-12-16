@@ -64,6 +64,7 @@ const navLinks = [
   { label: "Products", href: "/products/pots-planters", hasDropdown: true },
   { label: "Wholesale & Project Supply", href: "/wholesale" },
   { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -117,7 +118,13 @@ export default function Header() {
     setOpen(false);
   }, [pathname]);
 
-  const isSolid = scrolled || open;
+  // Pages that start on a light background (no dark hero) need the solid header from the top.
+  const lightTopPage =
+    pathname.startsWith("/blog") ||
+    pathname.startsWith("/privacy-policy") ||
+    pathname.startsWith("/terms-and-conditions");
+
+  const isSolid = scrolled || open || lightTopPage;
 
   return (
     <header
@@ -132,7 +139,7 @@ export default function Header() {
           <div className={`relative h-10 w-10 shrink-0 overflow-hidden rounded-full transition-transform duration-200 group-hover:scale-105 shadow-sm md:h-12 md:w-12 ${isSolid ? " ring-forest-700/20" : "ring-2 ring-white/30"
             }`}>
             <Image
-              src="/logo.webp"
+              src="/wal-logo.webp"
               alt="Wadi Al Lawami"
               fill
               sizes="48px"

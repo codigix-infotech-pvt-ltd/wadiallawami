@@ -4,3 +4,9 @@ out
 .env*
 !.env.example
 .DS_Store
+
+# GrowZen webhook secret (server-side only)
+/public/api/growzen-config.php
+
+# Posts received from bevisibe (written by the server)
+/public/api/bevisibe-posts/

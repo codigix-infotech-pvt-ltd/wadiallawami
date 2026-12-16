@@ -17,6 +17,13 @@ DirectoryIndex index.html index.php
   RewriteCond %{HTTP_HOST} ^wadiallawami\.om$ [NC]
   RewriteRule ^ https://www.wadiallawami.om%{REQUEST_URI} [L,R=301]
 
+  # Posts sent by bevisibe have no exported page: PHP fills in the blog post template (api/blog-post.php)
+  RewriteRule ^blog/post-template/?$ /blog/ [R=302,L]
+  RewriteRule ^blog-sitemap\.xml$ api/blog-sitemap.php [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/([a-z0-9-]+)/?$ api/blog-post.php?slug=$1 [L,QSA]
+
   # Pages are exported as /page/index.html; serve /page as /page/ (trailing slash)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} -d
@@ -75,3 +82,11 @@ ErrorDocument 404 /404.html
 <FilesMatch "^\.(?!well-known)">
   Require all denied
 </FilesMatch>
+
+# Never serve the webhook config directly
+<Files "bevisibe-lib.php">
+  Require all denied
+</Files>
+<Files "growzen-config.php">
+  Require all denied
+</Files>

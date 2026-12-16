@@ -279,3 +279,20 @@ html {
   scroll-behavior: smooth;
 }
 
+
+/* Article HTML sent by bevisibe (blog/post-template). Tailwind's reset strips default element styles. */
+.bevisibe-post { color: color-mix(in srgb, var(--color-forest-900) 85%, transparent); font-size: 16px; line-height: 1.75; }
+.bevisibe-post h1 { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.2; font-weight: 500; color: var(--color-forest-950); margin: 0 0 1.25rem; }
+.bevisibe-post h2 { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.3; font-weight: 500; color: var(--color-forest-950); margin: 2.25rem 0 0.75rem; }
+.bevisibe-post h3 { font-size: 1.2rem; font-weight: 600; color: var(--color-forest-950); margin: 1.75rem 0 0.5rem; }
+.bevisibe-post p { margin: 0 0 1.1rem; }
+.bevisibe-post ul, .bevisibe-post ol { margin: 0 0 1.25rem 1.4rem; }
+.bevisibe-post ul { list-style: disc; }
+.bevisibe-post ol { list-style: decimal; }
+.bevisibe-post li { margin-bottom: 0.4rem; }
+.bevisibe-post a { color: #047857; text-decoration: underline; text-underline-offset: 3px; }
+.bevisibe-post img { max-width: 100%; height: auto; border-radius: 1rem; margin: 1.5rem 0; }
+.bevisibe-post blockquote { border-left: 3px solid #047857; padding-left: 1rem; margin: 1.5rem 0; font-style: italic; }
+.bevisibe-post table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+.bevisibe-post th, .bevisibe-post td { border: 1px solid rgb(0 0 0 / 0.12); padding: 0.5rem 0.75rem; text-align: left; }
+.bevisibe-post mark, .bevisibe-post strong { font-weight: 600; }
