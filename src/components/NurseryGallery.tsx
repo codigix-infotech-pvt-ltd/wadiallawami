@@ -27,7 +27,7 @@ export default function NurseryGallery() {
           <h2 className="font-display text-[28px] font-medium leading-[1.15] text-forest-950 md:text-[36px]">
             From Palms to Propagation Trays.
           </h2>
-          <p className="mt-4 text-[15px] font-semibold text-forest-900">
+          <p className="mt-4 text-[15px] font-semibold text-forest-900 bg-red-600">
             Grown, not just stocked.
           </p>
           <p className="mt-3 text-[14.5px] leading-relaxed text-forest-900/70">
